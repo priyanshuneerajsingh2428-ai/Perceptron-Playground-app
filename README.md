@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-38bdf8)](https://priyanshuneerajsingh2428-ai.github.io/Perceptron-Playground-app/)
 
-A client-side educational simulator that visualizes every step in the perceptron learning algorithm. No ML framework, backend, API key, or runtime API calls are required.
+A client-side educational simulator with a real-time training dashboard that visualizes every step in the perceptron learning algorithm. No ML framework, backend, API key, or runtime API calls are required.
 
 ## Run locally
 
@@ -16,6 +16,10 @@ npm run build
 ```
 
 Open the local Vite URL printed in the terminal. Use the Playground tab to train on AND, OR, NAND or XOR, or create custom samples with 1–6 input features. Step through individual operations, whole samples, whole epochs or automatic training. Space toggles play, N advances an operation, and R resets.
+
+## Dashboard
+
+The default dashboard displays accuracy, online errors, convergence, a dual-axis learning curve, confusion matrix, sample prediction filters, decision boundary, and recent epoch history. Train one epoch, automatically train, or train to the epoch limit; export recorded epochs as CSV. Open the Playground tab for individual mathematical operations.
 
 ## Mathematical model
 
