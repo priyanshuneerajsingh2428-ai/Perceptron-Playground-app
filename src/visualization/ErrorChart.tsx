@@ -1,0 +1,5 @@
+import {useEffect,useRef} from 'react'
+import {Chart,registerables} from 'chart.js'
+import {usePerceptron} from '../store/perceptronStore'
+Chart.register(...registerables)
+export default function ErrorChart(){const ref=useRef<HTMLCanvasElement>(null),history=usePerceptron(s=>s.history);useEffect(()=>{const c=new Chart(ref.current!,{type:'line',data:{labels:history.map(h=>h.epoch),datasets:[{label:'Incorrect predictions',data:history.map(h=>h.totalErrors),borderColor:'#fb7185',backgroundColor:'#fb718530',fill:true,tension:.2,pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Epoch',color:'#94a3b8'},ticks:{color:'#94a3b8'},grid:{display:false}},y:{beginAtZero:true,ticks:{precision:0,color:'#94a3b8'},grid:{color:'#94a3b822'}}}}});return()=>c.destroy()},[history]);return <div className="chart-wrap"><canvas ref={ref}/>{history.length===0&&<p className="chart-empty">Complete an epoch to plot errors.</p>}</div>}

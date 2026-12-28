@@ -1,0 +1,6 @@
+import {HashRouter,NavLink,Routes,Route} from 'react-router-dom'
+import {useState,useEffect} from 'react'
+import Home from './pages/Home'
+import Playground from './pages/Playground'
+import Theory from './pages/Theory'
+export default function App(){const [theme,setTheme]=useState(()=>localStorage.getItem('pp-theme')??'dark');useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark');localStorage.setItem('pp-theme',theme)},[theme]);return <HashRouter><nav className="topbar"><NavLink to="/" className="brand"><span className="brand-icon">Σ</span><span>Perceptron<span className="brand-accent">.</span><small> PLAYGROUND</small></span></NavLink><div className="nav-links"><NavLink to="/">Overview</NavLink><NavLink to="/playground">Playground</NavLink><NavLink to="/theory">Theory</NavLink></div><button className="theme-button" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label="Toggle theme">{theme==='dark'?'☀ Light':'☾ Dark'}</button></nav><Routes><Route path="/" element={<Home/>}/><Route path="/playground" element={<Playground/>}/><Route path="/theory" element={<Theory/>}/><Route path="*" element={<Home/>}/></Routes><footer>Perceptron Playground <span>·</span> Built for learning, powered by mathematics.</footer></HashRouter>}
